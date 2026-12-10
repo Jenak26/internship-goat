@@ -7,11 +7,11 @@ Run:   python notifier.py
 Force: python notifier.py --force   (re-sends all current matches)
 
 Bot commands (send to your bot on Telegram):
-  /help     — all commands
-  /list     — companies being tracked
+  /help, all commands
+  /list, companies being tracked
   /add greenhouse databricks
   /remove databricks
-  /filter   — show active filters
+  /filter, show active filters
   /filter india on|off
   /filter year 2028 | /filter year all
   /filter type intern|all
@@ -89,7 +89,7 @@ _INTERN_STRICT_PATTERNS = [   # used when internship_only=True
 ]
 _INTERN_STRICT_RE = re.compile("|".join(_INTERN_STRICT_PATTERNS), re.IGNORECASE)
 
-# Tech-role keyword filter — skips marketing, legal, HR, design interns
+# Tech-role keyword filter: skips marketing, legal, HR, design interns
 _TECH_KEYWORDS = [
     "software", "swe", "sde", "engineer", "engineering", "developer", "dev",
     "backend", "frontend", "full stack", "fullstack", "full-stack",
@@ -284,7 +284,7 @@ EMOJI = {"HFT/Quant": "📈", "AI/ML": "🤖", "FAANG+": "🔥",
 
 def fmt_alert(company: dict, job: dict) -> str:
     em = EMOJI.get(company.get("category", ""), "✨")
-    return (f"{em} *{company['name']}* — new opening\n\n"
+    return (f"{em} *{company['name']}*, new opening\n\n"
             f"💼 *{job['title']}*\n"
             f"📍 {job.get('location') or 'Not specified'}\n"
             f"📅 {job.get('posted') or 'Recently'}\n\n"
@@ -309,22 +309,22 @@ async def tg_send(client, text: str) -> bool:
 
 def cmd_help() -> str:
     return (
-        "🐐 *InternshipGOAT — Commands*\n\n"
-        "`/list` — Show tracked companies\n"
-        "`/add <ats> <token>` — Add company\n"
+        "🐐 *InternshipGOAT, Commands*\n\n"
+        "`/list`: Show tracked companies\n"
+        "`/add <ats> <token>`: Add company\n"
         "   e.g. `/add greenhouse databricks`\n"
         "   e.g. `/add lever razorpay Razorpay`\n"
         "   e.g. `/add ashby openai OpenAI`\n"
-        "`/remove <name>` — Remove company\n\n"
+        "`/remove <name>`: Remove company\n\n"
         "*Filters:*\n"
-        "`/filter` — Show current filters\n"
-        "`/filter india on` — India/remote roles only\n"
-        "`/filter india off` — Include global roles\n"
-        "`/filter year 2028` — Only 2028-batch roles\n"
-        "`/filter year 2026,2028` — Multiple years\n"
-        "`/filter year all` — Remove year filter\n"
-        "`/filter type intern` — Internships only\n"
-        "`/filter type all` — Intern + new grad\n\n"
+        "`/filter`: Show current filters\n"
+        "`/filter india on`: India/remote roles only\n"
+        "`/filter india off`: Include global roles\n"
+        "`/filter year 2028`: Only 2028-batch roles\n"
+        "`/filter year 2026,2028`: Multiple years\n"
+        "`/filter year all`: Remove year filter\n"
+        "`/filter type intern`: Internships only\n"
+        "`/filter type all`: Intern + new grad\n\n"
         "*ATS types:* `greenhouse` `lever` `ashby` `smartrecruiters`"
     )
 
@@ -380,7 +380,7 @@ async def cmd_add(client, args: list) -> str:
     })
     COMPANIES_FILE.write_text(
         yaml.dump(data, default_flow_style=False, allow_unicode=True, sort_keys=False))
-    return f"✅ Added *{name}*\n_{ats}: {token} — {count} jobs on board_\nWill scan on next cycle."
+    return f"✅ Added *{name}*\n_{ats}: {token}, {count} jobs on board_\nWill scan on next cycle."
 
 def cmd_remove(args: list) -> str:
     if not args:
@@ -404,7 +404,7 @@ def cmd_remove(args: list) -> str:
 def cmd_filter_show(cfg: dict) -> str:
     years = ", ".join(cfg.get("grad_years") or []) or "all years"
     role  = "Internship only" if cfg.get("internship_only") else "All (intern + new grad)"
-    india = "ON — India/remote only" if cfg.get("india_only") else "OFF — India + global_ok companies"
+    india = "ON, India/remote only" if cfg.get("india_only") else "OFF, India + global_ok companies"
     return (
         "⚙️ *Active Filters*\n\n"
         f"🇮🇳 India-only: *{india}*\n"
@@ -433,7 +433,7 @@ def cmd_filter(args: list, cfg: dict) -> str:
         val = " ".join(args[1:]).lower() if len(args) > 1 else ""
         if val in ("all", "clear", "none", ""):
             cfg["grad_years"] = []
-            return "🎓 Year filter *cleared* — all grad years will alert."
+            return "🎓 Year filter *cleared*, all grad years will alert."
         years = [y.strip() for y in val.replace(" ", ",").split(",") if re.match(r"20\d\d", y.strip())]
         if not years:
             return "❌ Invalid year. Use `/filter year 2028` or `/filter year 2026,2028`"
@@ -516,9 +516,9 @@ async def main():
     first_run = (not seen) and not force
 
     if first_run:
-        log.info("First run — populating seen_jobs.json without sending alerts.")
+        log.info("First run, populating seen_jobs.json without sending alerts.")
     elif force:
-        log.info("--force mode — resending all current matches.")
+        log.info("--force mode, resending all current matches.")
 
     async with httpx.AsyncClient(
         headers={"User-Agent": "InternshipGOAT/2.0"},
@@ -575,7 +575,7 @@ async def main():
 
             if alerts and not first_run:
                 for j in alerts:
-                    log.info(f"  ALERT [{name}] {j['title']} — {j.get('location','?')}")
+                    log.info(f"  ALERT [{name}] {j['title']}, {j.get('location','?')}")
                     await tg_send(client, fmt_alert(company, j))
                     total_alerts += 1
                     await asyncio.sleep(0.4)
@@ -587,7 +587,7 @@ async def main():
         # ── Summary ───────────────────────────────────────────────────────────
         if not first_run and total_alerts > 0:
             ts  = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-            msg = (f"🐐 *Scan complete* — {ts}\n"
+            msg = (f"🐐 *Scan complete*, {ts}\n"
                    f"Scanned: *{scanned}* companies\n"
                    f"Alerts sent: *{total_alerts}*")
             await tg_send(client, msg)

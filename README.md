@@ -1,8 +1,8 @@
 # InternshipGOAT 🐐
 
-> Be the **first** to know when internship and new-grad roles open at top tech companies — straight to your Telegram, 24/7, even with your laptop off.
+> Be the **first** to know when internship and new-grad roles open at top tech companies, straight to your Telegram, 24/7, even with your laptop off.
 
-InternshipGOAT polls the public job APIs of 53 top companies every 10 minutes via GitHub Actions and sends you an instant Telegram alert the moment a matching role is posted. No scraping, no browser automation — just clean JSON APIs that are fast and reliable.
+InternshipGOAT polls the public job APIs of 53 top companies every 10 minutes via GitHub Actions and sends you an instant Telegram alert the moment a matching role is posted. No scraping, no browser automation, just clean JSON APIs that are fast and reliable.
 
 ---
 
@@ -15,7 +15,7 @@ InternshipGOAT polls the public job APIs of 53 top companies every 10 minutes vi
 - Optional **tech-role filter** to skip non-technical positions
 - Optional **graduation year filter** (e.g. 2028-batch only)
 - **Telegram bot commands** respond instantly 24/7 from any device
-- Fully free — GitHub Actions for scanning, Render for the bot, UptimeRobot to keep it alive
+- Fully free: GitHub Actions for scanning, Render for the bot, UptimeRobot to keep it alive
 
 ---
 
@@ -29,7 +29,7 @@ InternshipGOAT polls the public job APIs of 53 top companies every 10 minutes vi
 | **Fintech / India** | Groww, CRED, Navi, Fi Money, Meesho, InMobi |
 | **Enterprise** | SAP, Bosch, Confluent, Neo4j, TigerGraph, ThoughtWorks |
 
-> **Why only 53?** The other major companies (Google, Meta, Amazon, Goldman Sachs, etc.) use Workday or custom JS-rendered career pages — no public JSON API. For those, InternshipGOAT includes a curated list of 130+ pre-filtered career portal links you can check manually via `/rolesactive`.
+> **Why only 53?** The other major companies (Google, Meta, Amazon, Goldman Sachs, etc.) use Workday or custom JS-rendered career pages, no public JSON API. For those, InternshipGOAT includes a curated list of 130+ pre-filtered career portal links you can check manually via `/rolesactive`.
 
 ---
 
@@ -75,7 +75,7 @@ InternshipGOAT polls the public job APIs of 53 top companies every 10 minutes vi
 ┌─────────────────────────────────────────────────────┐
 │              Render.com  (always on)                │
 │                                                     │
-│  listen.py  — polls Telegram every 2 seconds        │
+│  listen.py, polls Telegram every 2 seconds        │
 │    /rolesactive → scans all 53 companies on demand  │
 │    /filter, /help, /list, /status → instant reply   │
 │                                                     │
@@ -123,7 +123,7 @@ TELEGRAM_BOT_TOKEN=your_bot_token_here
 TELEGRAM_CHAT_ID=your_chat_id_here
 ```
 
-### 5. Bootstrap (first run — no alerts sent)
+### 5. Bootstrap (first run: no alerts sent)
 
 ```bash
 python notifier.py
@@ -141,9 +141,9 @@ This sends alerts for everything matching your filters right now (good for verif
 
 ---
 
-## 24/7 Setup — Scanner (GitHub Actions)
+## 24/7 Setup: Scanner (GitHub Actions)
 
-The scanner runs on GitHub's free compute every 10 minutes — no laptop needed.
+The scanner runs on GitHub's free compute every 10 minutes, no laptop needed.
 
 ### 1. Fork this repo
 
@@ -164,13 +164,13 @@ Go to the **Actions** tab in your fork and click **"I understand my workflows, g
 
 ### 4. Trigger first run
 
-In the Actions tab, click **InternshipGOAT — Job Scanner → Run workflow**.
+In the Actions tab, click **InternshipGOAT, Job Scanner → Run workflow**.
 
 The scanner now runs every 10 minutes automatically.
 
 ---
 
-## 24/7 Setup — Bot Commands (Render)
+## 24/7 Setup: Bot Commands (Render)
 
 The bot listener runs on Render's free tier so commands like `/rolesactive` and `/filter` work from your phone even with your laptop off.
 
@@ -206,7 +206,7 @@ Render's free tier sleeps after 15 minutes of inactivity. Fix this for free:
 3. URL: your Render app URL (e.g. `https://internship-goat-bot.onrender.com`)
 4. Interval: **5 minutes**
 
-That's it — UptimeRobot pings the health endpoint every 5 minutes and Render never sleeps.
+That's it, UptimeRobot pings the health endpoint every 5 minutes and Render never sleeps.
 
 ---
 
@@ -257,8 +257,8 @@ Visit the company's careers page and look at the URL or the "Apply" button redir
 
 | Flag | Meaning |
 |---|---|
-| `india_company: true` | Indian company — alert for ALL roles regardless of location |
-| `global_ok: true` | Elite global firm (HFT, remote-first) — alert for all locations |
+| `india_company: true` | Indian company: alert for ALL roles regardless of location |
+| `global_ok: true` | Elite global firm (HFT, remote-first), alert for all locations |
 | *(neither)* | Alert only if location contains India city / remote keyword |
 
 ---
@@ -266,19 +266,19 @@ Visit the company's careers page and look at the URL or the "Apply" button redir
 ## File Structure
 
 ```
-notifier.py              — Main scanner (GitHub Actions, every 10 min)
-listen.py                — Telegram bot listener (Render, always on)
-add_company.py           — CLI to add new companies
-get_chat_id.py           — One-time helper to find your Telegram chat ID
-companies.yaml           — 53 companies with ATS configs
-portals.yaml             — 130+ manual career portal links (companies without public APIs)
-seen_jobs.json           — Dedup state (auto-managed, committed by Actions)
-config.json              — Filter settings (auto-managed by bot commands)
-requirements.txt         — httpx, pyyaml
-render.yaml              — Render deployment config
-.env                     — Secrets (gitignored — never commit this)
+notifier.py, Main scanner (GitHub Actions, every 10 min)
+listen.py, Telegram bot listener (Render, always on)
+add_company.py, CLI to add new companies
+get_chat_id.py, One-time helper to find your Telegram chat ID
+companies.yaml, 53 companies with ATS configs
+portals.yaml, 130+ manual career portal links (companies without public APIs)
+seen_jobs.json, Dedup state (auto-managed, committed by Actions)
+config.json, Filter settings (auto-managed by bot commands)
+requirements.txt, httpx, pyyaml
+render.yaml, Render deployment config
+.env, Secrets (gitignored, never commit this)
 .github/workflows/
-  scan.yml               — GitHub Actions cron (every 10 min)
+  scan.yml, GitHub Actions cron (every 10 min)
 ```
 
 ---
@@ -287,18 +287,18 @@ render.yaml              — Render deployment config
 
 - **Google, Meta, Amazon, Microsoft, Goldman Sachs, Flipkart** and ~170 other companies use Workday or custom JS-rendered career pages with no public JSON API. Use `/rolesactive` to see the curated list of their direct career portal links.
 - GitHub Actions cron has a minimum interval of ~5 minutes and may occasionally run a few minutes late during high-load periods.
-- The `seen_jobs.json` state is committed back to the repo after each scan — this keeps dedup working across runs without any external database.
+- The `seen_jobs.json` state is committed back to the repo after each scan, this keeps dedup working across runs without any external database.
 
 ---
 
 ## Security Notes
 
-- **Never commit your `.env` file** — it's in `.gitignore` for a reason.
+- **Never commit your `.env` file**: it's in `.gitignore` for a reason.
 - Store your bot token and chat ID only in `.env` locally, as GitHub Secrets for Actions, and as Render environment variables.
-- If your bot token gets exposed, regenerate it immediately via @BotFather — old tokens are instantly invalidated.
+- If your bot token gets exposed, regenerate it immediately via @BotFather, old tokens are instantly invalidated.
 
 ---
 
 ## License
 
-MIT — use it, fork it, improve it.
+MIT, use it, fork it, improve it.

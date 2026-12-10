@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-InternshipGOAT — Add Company
+InternshipGOAT, Add Company
 Validates an ATS token then appends the company to companies.yaml.
 
 Usage:
@@ -67,7 +67,7 @@ ATS_HELP = {
 # ─── Main ─────────────────────────────────────────────────────────────────────
 
 def interactive() -> dict:
-    print("\n🐐  InternshipGOAT — Add Company\n")
+    print("\n🐐  InternshipGOAT, Add Company\n")
 
     name = input("Company name: ").strip()
     if not name:

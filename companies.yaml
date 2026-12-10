@@ -1,6 +1,6 @@
-# InternshipGOAT — Verified Company List
+# InternshipGOAT: Verified Company List
 # Every entry below was live-tested and confirmed working.
-# Dead tokens removed (47 companies moved ATS) — add back with: python add_company.py
+# Dead tokens removed (47 companies moved ATS): add back with: python add_company.py
 #
 # Fields:
 #   india_company: true  → Indian company, alert ALL roles regardless of location

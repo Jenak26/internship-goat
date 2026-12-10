@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-InternshipGOAT — Live Bot Listener
+InternshipGOAT, Live Bot Listener
 Runs persistently, polls Telegram every 3 seconds, responds to commands instantly.
 
 Keep this running locally while you use the bot:
     python listen.py
 
 The scanner (notifier.py) still runs on GitHub Actions every 10 min for job alerts.
-This listener only handles commands — it never sends job alerts itself.
+This listener only handles commands, it never sends job alerts itself.
 
 Commands:
     /help   /list   /add   /remove   /filter   /status
@@ -211,23 +211,23 @@ def is_tech_role(title: str) -> bool:
 def cmd_help() -> str:
     return (
         "🐐 *InternshipGOAT Commands*\n\n"
-        "`/list` — Show tracked companies\n"
-        "`/add <ats> <token>` — Add company\n"
+        "`/list`: Show tracked companies\n"
+        "`/add <ats> <token>`: Add company\n"
         "   `/add greenhouse databricks`\n"
         "   `/add lever razorpay Razorpay`\n"
         "   `/add ashby openai OpenAI`\n"
-        "`/remove <name>` — Stop tracking\n\n"
+        "`/remove <name>`: Stop tracking\n\n"
         "*Filters (save between sessions):*\n"
-        "`/filter` — Current filter settings\n"
-        "`/filter india on` — India/remote only\n"
-        "`/filter india off` — Include global roles\n"
-        "`/filter year 2028` — 2028-batch roles only\n"
-        "`/filter year 2026,2028` — Multiple years\n"
-        "`/filter year all` — Clear year filter\n"
-        "`/filter type intern` — Internships only\n"
-        "`/filter type all` — Intern + new grad\n\n"
-        "`/status` — Stats\n"
-        "`/rolesactive` — 🔥 Show ALL active India roles right now\n\n"
+        "`/filter`: Current filter settings\n"
+        "`/filter india on`: India/remote only\n"
+        "`/filter india off`: Include global roles\n"
+        "`/filter year 2028`: 2028-batch roles only\n"
+        "`/filter year 2026,2028`: Multiple years\n"
+        "`/filter year all`: Clear year filter\n"
+        "`/filter type intern`: Internships only\n"
+        "`/filter type all`: Intern + new grad\n\n"
+        "`/status`: Stats\n"
+        "`/rolesactive`: 🔥 Show ALL active India roles right now\n\n"
         "*ATS types:* `greenhouse` `lever` `ashby` `smartrecruiters`\n"
         "_Note: /add and /filter changes apply on next scan cycle_"
     )
@@ -279,7 +279,7 @@ async def cmd_add(client: httpx.AsyncClient, args: list) -> str:
     if not ok:
         return (
             f"❌ Token `{token}` not valid for *{ats}*\n\n"
-            f"Double-check the slug — visit the company's jobs page and look at the URL.\n"
+            f"Double-check the slug, visit the company's jobs page and look at the URL.\n"
             f"Greenhouse: `boards.greenhouse.io/{{slug}}`\n"
             f"Lever: `jobs.lever.co/{{slug}}`\n"
             f"Ashby: `jobs.ashbyhq.com/{{slug}}`"
@@ -294,7 +294,7 @@ async def cmd_add(client: httpx.AsyncClient, args: list) -> str:
     )
     return (
         f"✅ *{name}* added!\n"
-        f"_{ats}: {token} — {count} total jobs on board_\n\n"
+        f"_{ats}: {token}, {count} total jobs on board_\n\n"
         f"Will be scanned on next cycle.\n"
         f"Use `/remove {name}` to undo."
     )
@@ -323,7 +323,7 @@ def cmd_filter_show(cfg: dict) -> str:
     years = ", ".join(cfg.get("grad_years") or []) or "All years"
     role  = "Internship only" if cfg.get("internship_only") else "Intern + New Grad"
     india = "ON" if cfg.get("india_only") else "OFF"
-    tech  = "ON — SWE/data/quant only" if cfg.get("tech_only", True) else "OFF — all roles"
+    tech  = "ON, SWE/data/quant only" if cfg.get("tech_only", True) else "OFF, all roles"
     return (
         "⚙️ *Active Filters*\n\n"
         f"🇮🇳 India-only: *{india}*\n"
@@ -346,10 +346,10 @@ def cmd_filter(args: list, cfg: dict) -> str:
         val = (args[1].lower() if len(args) > 1 else "")
         if val == "on":
             cfg["india_only"] = True
-            return "🇮🇳 India-only *ON* — only India/remote roles will alert."
+            return "🇮🇳 India-only *ON*, only India/remote roles will alert."
         if val == "off":
             cfg["india_only"] = False
-            return "🌐 India-only *OFF* — global roles from elite firms included."
+            return "🌐 India-only *OFF*, global roles from elite firms included."
         return "Usage: `/filter india on` or `/filter india off`"
 
     if sub == "year":
@@ -357,7 +357,7 @@ def cmd_filter(args: list, cfg: dict) -> str:
         val = " ".join(args[1:]) if len(args) > 1 else ""
         if val.lower() in ("all", "clear", "none", ""):
             cfg["grad_years"] = []
-            return "🎓 Year filter *cleared* — all grad years will alert."
+            return "🎓 Year filter *cleared*, all grad years will alert."
         years = [y.strip() for y in val.replace(" ", ",").split(",")
                  if re.match(r"20\d\d", y.strip())]
         if not years:
@@ -486,10 +486,10 @@ async def cmd_rolesactive(client: httpx.AsyncClient, cfg: dict) -> None:
             total += len(hits)
 
     if total == 0:
-        await tg_send(client, "✅ Scan complete — no active India intern roles found right now.\n\nThey may have filled recently or not posted yet.\nCheck `/rolesactive` again in a few hours.")
+        await tg_send(client, "✅ Scan complete, no active India intern roles found right now.\n\nThey may have filled recently or not posted yet.\nCheck `/rolesactive` again in a few hours.")
         return
 
-    # Build response — split into chunks (Telegram 4096 char limit)
+    # Build response: split into chunks (Telegram 4096 char limit)
     EMOJI_MAP = {"HFT/Quant":"📈","AI/ML":"🤖","FAANG+":"🔥",
                  "Fintech/Banking":"💰","Fintech/India":"🇮🇳","Unicorns/India":"🦄",
                  "Consulting/IT":"💼","Semiconductor":"⚡","Cybersecurity":"🔐",
@@ -498,7 +498,7 @@ async def cmd_rolesactive(client: httpx.AsyncClient, cfg: dict) -> None:
     # Map company name → category for emoji
     cat_map = {c["name"]: c.get("category","Other") for c in companies}
 
-    header = f"🐐 *Active India Roles — {total} found*\n_(filtered: {'intern only' if internship_only else 'intern+newgrad'}, years: {', '.join(grad_years) or 'all'})_\n\n"
+    header = f"🐐 *Active India Roles, {total} found*\n_(filtered: {'intern only' if internship_only else 'intern+newgrad'}, years: {', '.join(grad_years) or 'all'})_\n\n"
     chunks = [header]
     current = header
 
@@ -509,7 +509,7 @@ async def cmd_rolesactive(client: httpx.AsyncClient, cfg: dict) -> None:
         for j in jobs[:6]:  # max 6 per company to keep messages reasonable
             loc  = j.get("location") or "location N/A"
             url  = j.get("url","#")
-            line = f"  • [{j['title']}]({url}) — _{loc}_\n"
+            line = f"  • [{j['title']}]({url}), _{loc}_\n"
             block += line
         if len(jobs) > 6:
             block += f"  _+{len(jobs)-6} more roles_\n"
@@ -630,7 +630,7 @@ async def main():
         print("ERROR: Set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in .env")
         sys.exit(1)
 
-    log.info("InternshipGOAT listener started — waiting for commands...")
+    log.info("InternshipGOAT listener started, waiting for commands...")
     log.info(f"Bot token: ...{TELEGRAM_TOKEN[-10:]}")
     log.info(f"Chat ID: {TELEGRAM_CHAT_ID}")
 
@@ -648,7 +648,7 @@ async def main():
             "Send /help to see all commands."
         ))
 
-        log.info(f"Polling every {POLL_INTERVAL}s — Ctrl+C to stop")
+        log.info(f"Polling every {POLL_INTERVAL}s, Ctrl+C to stop")
         try:
             while True:
                 cfg = await poll_once(client, cfg)
